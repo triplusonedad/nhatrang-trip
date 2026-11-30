@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f5c6e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="나트랑">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>나트랑 가족여행</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d2a2e;--muted:#5d6b6f;--line:#e3ddd1;--accent:#0f5c6e;--accent2:#e8743b;--soft:#e6f0f1;--warn:#b33a2e;--warnbg:#fbeeea}
+@media (prefers-color-scheme:dark){:root{--bg:#141a1c;--card:#1e2629;--ink:#ecebe6;--muted:#a3adb0;--line:#2f3a3d;--accent:#5fb3c4;--accent2:#f0955f;--soft:#1f3236;--warn:#f08a7d;--warnbg:#3a2522}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.5}
+header{position:sticky;top:0;z-index:5;background:var(--accent);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+header h1{margin:0;font-size:18px;letter-spacing:-.3px}
+header .sub{font-size:12.5px;opacity:.85}
+main{padding:12px 16px calc(84px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--muted);padding:8px 2px 7px;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit}
+nav button .i{font-size:20px;line-height:1}
+nav button.on{color:var(--accent);font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 12px}
+.card h2{margin:0 0 6px;font-size:17px}
+.card h3{margin:0 0 4px;font-size:15.5px}
+.muted{color:var(--muted);font-size:13.5px}
+.big{font-size:22px;font-weight:800;letter-spacing:-.5px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--accent);margin:2px 4px 0 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--accent);color:var(--accent);background:none;border-radius:10px;padding:8px 12px;font-size:14px;font-family:inherit;text-decoration:none;margin:6px 6px 0 0}
+.btn.fill{background:var(--accent);color:#fff}
+.warn{background:var(--warnbg);border-color:transparent;color:var(--ink)}
+.warn b{color:var(--warn)}
+ul{margin:6px 0 0;padding-left:20px}li{margin:3px 0}
+.seg{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px}
+.seg button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:14px;font-family:inherit}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.seats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.seat{border:1px solid var(--line);border-radius:8px;padding:5px;text-align:center;font-size:11.5px}
+.seat b{display:block;font-size:14px;color:var(--accent)}
+.tl{border-left:3px solid var(--line);margin-left:6px;padding-left:12px}
+.tl .d{font-weight:700;margin-top:10px}
+.today{border-color:var(--accent2)!important}
+.today .d{color:var(--accent2)}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.chk label:last-child{border:0}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+.chk input:checked+span{color:var(--muted);text-decoration:line-through}
+input[type=password],input[type=number]{width:100%;font-size:17px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:inherit}
+.show{position:fixed;inset:0;z-index:20;background:#fff;color:#111;display:none;flex-direction:column;justify-content:center;padding:24px;text-align:center}
+.show.on{display:flex}
+.show .vn{font-size:30px;font-weight:800;line-height:1.35;word-break:keep-all}
+.show .ko{font-size:16px;color:#555;margin-top:16px}
+.show button{margin-top:28px;font-size:16px;padding:12px;border-radius:12px;border:1px solid #999;background:#f2f2f2;font-family:inherit}
+.ph{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.ph:last-child{border:0}
+.ph .v{font-weight:700;text-align:right}
+.off{font-size:12px;margin-top:4px}
+.sign{font-size:13.5px;color:#0f5c6e;margin:2px 0 4px}
+.ck-sum{display:flex;align-items:center;gap:14px}.ck-sum .big{color:var(--accent)}
+.bar{flex:1;height:8px;background:var(--soft);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.ckg{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.ckh{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}
+.ckh .t{flex:1;font-weight:700}.ckh .t small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+.ckh .c{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.ckh .ar{color:var(--muted)}
+.mini{width:46px;height:6px;background:var(--soft);border-radius:99px;overflow:hidden}.mini i{display:block;height:100%;background:var(--accent)}
+.ckg.now{border:2px solid var(--accent2)}.ckg.now .ckh{background:color-mix(in srgb,var(--accent2) 10%,var(--card))}
+.ckg.done .t{color:var(--muted)}.ckg.done .c{color:var(--accent);font-weight:700}
+.badge{font-size:11px;background:var(--accent2);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:2px;font-weight:700}
+.ckb{border-top:1px solid var(--line);padding:2px 14px 10px}
+.cks{font-size:13px;font-weight:700;color:var(--accent);margin:14px 0 2px}
+.ckr{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-size:15px;min-height:44px}
+.ckr .bx{width:24px;height:24px;border:2px solid #b9c3c5;border-radius:6px;flex:0 0 auto;background:none;padding:0;position:relative}
+.ckr .tx{flex:1;padding:8px 0;cursor:pointer}
+.ckr .del{border:0;background:none;color:#b9c3c5;font-size:15px;padding:10px 4px;min-width:36px}
+.ckr.ck .bx{background:var(--accent);border-color:var(--accent)}.ckr.ck .bx:after{content:"✓";color:#fff;position:absolute;inset:0;display:grid;place-items:center;font-size:15px;font-weight:700}
+.ckr.ck .tx{color:var(--muted);text-decoration:line-through}
+.cksep{font-size:12px;color:var(--muted);margin:10px 0 0}
+.ckadd{display:flex;gap:6px;margin-top:10px}.ckadd input{flex:1;min-width:0;border:1px dashed #b9c3c5;border-radius:10px;padding:9px 10px;font-size:16px;font-family:inherit;background:transparent;color:var(--ink)}
+.ckadd button{border:0;background:var(--accent);color:#fff;border-radius:10px;padding:0 14px;font-size:14.5px;font-family:inherit}
+.ckfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}.lnk{border:0;background:none;color:var(--muted);font-size:13px;text-decoration:underline;font-family:inherit;padding:6px 0}
+</style>
+</head>
+<body>
+<header><h1>나트랑 가족여행 🌴</h1><div class="sub" id="hsub">2026. 12. 1 ~ 12. 5 · 8명</div></header>
+<main id="main"></main>
+<nav id="nav"></nav>
+<div class="show" id="show"><div class="vn" id="showVn"></div><div class="ko" id="showKo"></div><button onclick="closeShow()">닫기</button></div>
+
+<script id="guide" type="application/json">{"food": [{"name": "냐벱 (Nhà Bếp Nha Trang)", "addr": "01 Ngô Đức Kế, Nha Trang", "hours": "11:00–22:30", "menu": "반쎄오, 버터갈릭 새우, 크레이피시, 파인애플 볶음밥, 분짜", "tip": "에어컨 · 직원이 새우 껍질을 까줌 · 김치 기본 제공. 붐비면 서빙이 늦다는 후기", "tags": ["시내", "베트남식", "아이OK"], "q": "Nhà Bếp Nha Trang"}, {"name": "포 코이 (Tiệm Phở Khói)", "tags": ["시내", "쌀국수", "아이OK"], "menu": "쌀국수, 껌땀 등 현지 음식", "tip": "쌀국수의 교과서 같은 깔끔한 국물(구글 4.9). 여러 메뉴 같이 시키기 좋음. 고수가 조금 들어가니 빼달라고 하기", "q": "Tiệm Phở Khói Steamy Pho Nha Trang", "addr": "29 Hùng Vương, Nha Trang", "hours": "", "vn": "Tiệm Phở Khói", "cid": "16718928710418702029"}, {"name": "포한푹 (뚝배기 쌀국수)", "tags": ["시내", "쌀국수", "아이OK"], "menu": "뚝배기 쌀국수, 일반 쌀국수", "tip": "여행객에게 유명(리뷰 1만 건 이상). 깔끔한 맛은 일반 쌀국수 쪽", "q": "Pho Han Phuc Nha Trang", "addr": "19 Ngô Gia Tự, Nha Trang", "hours": "", "vn": "Phở Hạnh Phúc", "cid": "8604577442499396956"}, {"name": "분꿔이 어 켄 (후추국수)", "tags": ["시내", "국수", "로컬"], "menu": "4번 메뉴 + 오징어 추가, 금귤차", "tip": "칼칼하고 깔끔한 잔치국수 같은 맛. 아이 것은 후추·고추 넣기 전에 덜어주기", "q": "Bún Quậy Ở Kên Nha Trang", "addr": "1 Lê Đại Hành, Nha Trang", "hours": "", "vn": "Bún Quậy A Ken", "cid": "17557051194995529974"}, {"name": "나트랑 게국수", "tags": ["시내", "국수", "로컬"], "menu": "게국수 35,000동", "tip": "'옥수수? 쌀국수?' 물으면 '쌀국수'. 같이 나오는 채소는 안 넣는 게 더 맛있다는 평", "q": "Bún riêu cua Nha Trang", "addr": "53/20 Nguyễn Thiện Thuật, Nha Trang", "hours": "", "vn": "Mì quảng - Bún riêu", "cid": "14873286554012442975"}, {"name": "반깐 51", "vn": "Bánh Căn 51", "addr": "9 Phương Sài, Nha Trang", "cid": "3103809981374497119", "tags": ["시내", "반깐", "로컬"], "menu": "반깐(미니 쌀부침개) 해산물 토핑 — 새우·오징어", "tip": "훈연향 + 매콤새콤 특제소스. 예전 Tô Hiến Thành 자리에서 옮겼으니 지도 주소로 가기", "q": "Bánh Căn 51 Nha Trang", "hours": ""}, {"name": "빈깐 (반깐 97)", "vn": "Bánh căn 97", "addr": "160 Bạch Đằng, Nha Trang", "cid": "10819984724234616258", "tags": ["시내", "반깐", "로컬", "호텔근처"], "menu": "반깐 해산물 토핑", "tip": "해산물이 신선하고 주문 즉시 구워줌 · 레스참 호텔과 같은 Bạch Đằng 거리", "q": "Bánh căn 97 Nha Trang", "hours": ""}, {"name": "넴느엉 푸프엉 (Nem nướng Phú Phương)", "tags": ["시내", "베트남식", "로컬"], "menu": "넴느엉(숯불 돼지고기 라이스페이퍼 쌈)", "tip": "현지인이 즐겨 찾는 넴느엉집 · 현금 준비", "q": "넴느엉 푸프엉 (Nem nướng Phú Phương) Nha Trang", "addr": "319 Lê Hồng Phong, Nha Trang", "hours": "", "vn": "Nem nướng Phú Phương", "cid": "17223967187255607779"}, {"name": "퍼틴 (Phở Thìn 13 Lò Đúc)", "tags": ["시내", "쌀국수"], "menu": "하노이식 소고기 쌀국수", "tip": "베트남 전역 유명 체인 나트랑 본점", "q": "Phở Thìn 13 Lò Đúc Nha Trang", "addr": "10B Tô Hiến Thành, Nha Trang", "hours": "", "vn": "Phở Thìn 13 Lò Đúc", "cid": "8183676452465602675"}, {"name": "분짜 포코 하노이", "tags": ["시내", "분짜", "로컬"], "menu": "분짜, 쌀국수", "tip": "재료가 일찍 떨어지니 점심 일찍", "q": "Bún chả Phố Cổ Hà Nội Nha Trang", "addr": "14 Tô Hiến Thành, Nha Trang", "hours": "", "vn": "Bún chả phố cổ Hà Nội", "cid": "7661478775870769248"}, {"name": "락깐 (Lạc Cảnh)", "addr": "77 Nguyễn Bỉnh Khiêm, Nha Trang", "hours": "09:30–21:00", "menu": "사탕수수 새우(4개 16만동), 테이블 숯불구이 소고기·오징어·새우(반접시 13.5만동), 갈릭볶음밥", "tip": "1975년부터 이어온 숯불구이집. 에어컨 없이 선풍기 · 연기 많음 → 바깥쪽 자리 · 사진 메뉴 보고 주문", "tags": ["시내", "숯불구이", "로컬"], "q": "Lạc Cảnh Nha Trang"}, {"name": "보테가 26 (Bottega 26)", "tags": ["시내", "양식", "아이OK"], "menu": "파스타, 피자", "tip": "현지식이 질릴 때 · 맛의 균형이 좋은 이탈리아 식당", "q": "보테가 26 (Bottega 26) Nha Trang", "addr": "26 Tô Hiến Thành, Nha Trang", "hours": "", "vn": "Bottega 26", "cid": "13400310932124773480"}, {"name": "맥시1 (MaXi's 1 Steak & Pizza)", "tags": ["시내", "양식", "아이OK"], "menu": "피자, 파스타", "tip": "가성비 좋은 피자·파스타. 스테이크는 비추천이라는 평", "q": "MaXi's 1 Steak & Pizza Nha Trang", "addr": "27A Lê Quý Đôn, Nha Trang", "hours": "", "vn": "MaXi's 1 Steak & Pizza", "cid": "7935953242167109784"}, {"name": "모티스 스매시버거 (Morty's)", "tags": ["시내", "버거", "아이OK"], "menu": "수제버거", "tip": "아이들 입맛용 수제버거집", "q": "Morty's Smashburgers Nha Trang", "addr": "24/2 Trần Hưng Đạo, Nha Trang", "hours": "", "vn": "Morty's Smashburgers", "cid": "17360493880866942830"}, {"name": "그릭 퀴진 (Greek Cuisine)", "tags": ["시내", "그리스"], "menu": "치킨랩", "tip": "치킨랩 맛집", "q": "그릭 퀴진 (Greek Cuisine) Nha Trang", "addr": "223 Nguyễn Thiện Thuật, Nha Trang", "hours": "", "vn": "Greek Cuisine", "cid": "2524383611632270435"}, {"name": "장터국밥 (한식)", "addr": "3 Tôn Đản, Lộc Thọ, Nha Trang", "hours": "10:00–22:00", "menu": "소고기국밥, 부대찌개, 김치찌개, 돌솥비빔밥", "tip": "부모님·아이들 입맛 쉬어갈 때 · 카드 결제 시 6% 추가 → 현금 추천 · ☎ +84 336 017 008", "tags": ["시내", "한식"], "q": "장터국밥 3 Tôn Đản Nha Trang"}, {"name": "코스타 시푸드 (Costa Seafood)", "addr": "인터컨티넨탈 나트랑 1층, Trần Phú", "hours": "지도 앱 확인", "menu": "칠리 머드크랩, 갈릭버터 랍스터, 해산물 볶음밥", "tip": "깔끔한 고급 해산물 · 직원이 게 손질 · 성인 2명 약 200만~300만동", "tags": ["쩐푸해변", "해산물", "아이OK"], "q": "Costa Seafood InterContinental Nha Trang"}, {"name": "빈원더스·빈펄섬 안 식당", "addr": "혼째섬 (빈원더스 내부)", "hours": "파크 운영시간", "menu": "뷔페 · 버거 · 쌀국수", "tip": "비싸고 선택지가 적음 → 12시 전에 먼저 먹기 · 리조트 조식 든든히", "tags": ["빈펄섬"], "q": "VinWonders Nha Trang"}], "places": [{"name": "빈원더스 (VinWonders)", "where": "혼째섬 · 빈펄 숙소 바로 옆", "time": "09:00–20:00 (입장 18:00까지)", "desc": "놀이공원·워터파크·아쿠아리움·동물원(킹스가든)이 한곳에. 아쿠아리움은 2026년 2월 재개장, 유리터널은 유모차 가능. 버드쇼 11:00·15:00, 저녁 퍼레이드·쇼는 현장 시간표 확인", "tip": "요금은 키 기준: 100cm 미만 무료 · 100~140cm 아동 · 60세 이상 할인. 워터 슬라이드 대부분 130cm 이상", "tags": ["빈펄섬", "아이최고"]}, {"name": "나트랑 비치 & 쩐푸 거리", "where": "시내 해변 (레스참 호텔에서 가까움)", "time": "상시", "desc": "6km 해변 산책로. 아침·해질녘 산책, 모래놀이", "tip": "낮에는 햇빛이 강함 · 파도 높은 날 아이 물놀이 주의", "tags": ["시내", "무료"]}, {"name": "나트랑 야시장 (Chợ đêm)", "where": "시내 쩐푸 해변 쪽", "time": "저녁", "desc": "기념품·간식·과일", "tip": "가격 흥정 · 소지품 주의 · 현금", "tags": ["시내", "저녁"]}, {"name": "담 시장 (Chợ Đầm)", "where": "시내 북쪽", "time": "오전 이른 시간 추천", "desc": "현지 재래시장, 건어물·과일·기념품", "tip": "14~15시는 가장 더움 → 오전이나 늦은 오후", "tags": ["시내", "시장"]}, {"name": "포나가르 사원 (Tháp Bà Ponagar)", "where": "시내 북쪽 차로 10~15분", "time": "낮", "desc": "참파 왕국 사원. 전통 춤·악기 공연", "tip": "무릎 위 짧은 옷·민소매 X (입구 가운 무료 대여) · 계단 많아 유모차 X · 올라가기 전 화장실", "tags": ["북쪽", "문화"]}, {"name": "혼총 곶 (Hòn Chồng)", "where": "포나가르 사원에서 차로 5분", "time": "낮", "desc": "바닷가 바위 지대, 사진 명소", "tip": "포나가르와 묶어서 · 실내 카페에서 쉬어가기", "tags": ["북쪽", "경치"]}, {"name": "머드온천 · 아이리조트 (I-Resort)", "where": "시내 북서쪽", "time": "낮", "desc": "머드탕 + 온천수 수영장·워터파크 · 아이 동반 가족에 가장 인기", "tip": "머드는 옷에 잘 안 지워짐 → 어두운 옷 · 머드탕 1회 20분 내외", "tags": ["북쪽", "아이OK"]}, {"name": "대형마트 (롯데마트 등)", "where": "시내 · 지도 앱 'Lotte Mart Nha Trang'", "time": "낮~밤", "desc": "물·간식·기저귀·선크림·기념품(커피, 말린 과일)", "tip": "카드 결제 가능 · 귀국 전날 기념품 쇼핑에 좋음", "tags": ["시내", "쇼핑"]}], "hospitals": [{"name": "빈멕 나트랑 국제병원 (Vinmec)", "vn": "Bệnh viện Đa khoa Quốc tế Vinmec Nha Trang, 42A Trần Phú, Nha Trang", "tel": "+842583900168", "note": "24시간 응급 · 소아청소년과 · 관광객이 많이 찾음 · 여행자보험 서류 발급이 수월한 편 · 한국어 통역 가능하나 상시 대기는 아님", "cid": "17889032656241550907"}, {"name": "22-12 병원 (24시간)", "vn": "Bệnh viện 22-12, 34/4 Nguyễn Thiện Thuật, Nha Trang", "tel": "+842583528855", "note": "24시간 응급실 · 시내 가까움 · 새벽 장염·식중독·다쳤을 때 · 낮에는 한국어 통역사 상주", "cid": "1303947573373423659"}, {"name": "땀찌 나트랑 종합병원 (Tâm Trí)", "vn": "Bệnh viện Đa khoa Tâm Trí Nha Trang, 57-59 Cao Thắng, Nha Trang", "tel": "+84935088802", "note": "사립 종합병원 · 외국인 전용 창구 3층 · 영어 가능 · 보험사 직접청구 가능", "cid": "11171591260392139839"}, {"name": "베트남-한국 국제클리닉 (Vietnam Korea International Clinic)", "vn": "Vietnam Korea International Clinic, 36 Phan Chu Trinh, Nha Trang", "tel": "", "q": "Vietnam Korea international Clinic Nha Trang", "note": "시내 · 작은 시술·봉합 가능 · MRI 보유", "cid": "8671179322849101791"}, {"name": "칸호아 성립 종합병원 (공립)", "vn": "Bệnh viện Đa khoa tỉnh Khánh Hòa, 19 Yersin, Nha Trang", "tel": "+842583822175", "note": "공립 · 영어 거의 안 됨"}], "emergency": [{"name": "구급차", "tel": "115"}, {"name": "경찰", "tel": "113"}, {"name": "화재", "tel": "114"}, {"name": "영사콜센터 (24시간)", "tel": "+82232100404"}], "pharmacy": "약국은 체인점 'Long Châu'(롱쩌우), 'Pharmacity'(파마시티)가 시내 곳곳에 있음. 아이 해열제·지사제·밴드는 한국에서 챙겨가기", "phrases": [["이 주소로 가주세요", "Cho tôi đến địa chỉ này"], ["얼마예요?", "Bao nhiêu tiền?"], ["계산해 주세요", "Tính tiền"], ["맵지 않게 해주세요", "Không cay"], ["얼음 빼주세요", "Không đá"], ["화장실 어디예요?", "Nhà vệ sinh ở đâu?"], ["아이 의자 있어요?", "Có ghế trẻ em không?"], ["병원에 데려다 주세요", "Đưa tôi đến bệnh viện"], ["감사합니다", "Cảm ơn"]], "notes": [{"t": "사전입국신고 (PAI)", "d": "패스트트랙과 별개로 필수. 공식 사이트 prearrival.immigration.gov.vn (무료)만 이용. 도착 72시간 전(11/28)부터 작성, 아이 포함 8명 모두 QR 발급. 돈 받는 대행 사이트, SNS '건강신고' 링크 주의"}, {"t": "환전 · 트래블월렛", "d": "VND 충전 후 TPBank·VPBank ATM에서 출금. 결제 단말기에서 KRW/VND 선택이 나오면 항상 VND. 현금: 시장·로컬식당·마사지 / 카드: 숙소·마트·식당·그랩"}, {"t": "데이터 (Saily 이심)", "d": "출국 전 집 와이파이로 설치 → 도착 후 설정 > 연결 > SIM 관리자에서 모바일 데이터를 Saily로, Saily 데이터 로밍 켜기. U+ 유심의 데이터 로밍은 끄기"}, {"t": "그랩 (Grab)", "d": "최대 7인승이라 8명은 2대(7인승+4인승). 차량번호 확인 후 탑승 · 카시트 없음 · 결제수단에 트래블월렛 등록"}, {"t": "보조배터리", "d": "위탁 금지 · 1인 2개, 100Wh 이하 · 기내 사용·충전 금지 · 베트남 출발편은 탑승 전 가방에서 꺼내 보이는 곳에 · 단자 테이프"}, {"t": "비엣젯 귀국편 수하물", "d": "위탁은 성인 4명분(20kg×4)만, 아이 없음. 기내 1인 7kg 엄격 → 기념품 무게 주의. 부족하면 출발 전 앱에서 추가 구매"}, {"t": "인천공항", "d": "출국·귀국 모두 제1터미널. 만 7세 미만 동반 가족은 교통약자 우대출구 이용 가능(카운터에 문의). 장기주차 다자녀 50% 감면은 parking.airport.kr 사전등록"}, {"t": "SNS 올릴 때", "d": "항공권·탑승권 바코드·예약번호·여권번호는 가리기. 이름·편명·날짜 정도는 괜찮음"}], "checklist": [{"group": "출발 전", "items": ["빈펄 유지 확정 (11/27)", "숙소에 아이 실제 나이 알리기", "여행자보험 (항공 지연 특약)", "인천공항 주차 다자녀 감면 사전등록", "PAI 8명 작성 + QR 저장 (11/28~)", "Saily 이심 구매·설치 (11/29)", "트래블월렛 VND 충전 · 해외결제 켜기", "신용카드 해외 원화결제 차단", "그랩 앱 가입 + 카드 등록", "빈원더스 입장권 구매", "공항 픽업·샌딩 예약", "베트남항공 온라인 체크인 (11/30 06:15~)"]}, {"group": "챙길 서류", "items": ["여권 8개", "전자항공권 · 숙소 확정서 (휴대폰+출력)", "PAI QR 8장", "호텔 보증금용 신용카드", "비상용 원화·달러 소액"]}, {"group": "현지", "items": ["도착 후 이심 데이터 켜기 · U+ 데이터 로밍 끄기", "ATM에서 동 출금", "12/3 빈펄 체크아웃 12:00", "12/4 레스참 짐 보관 요청", "12/4 18:45 공항 출발", "남은 동 쓰기"]}], "street": [{"name": "척칩 (고구마튀김)", "tags": ["시내", "간식", "아이OK"], "menu": "고구마튀김", "tip": "치즈가루 뿌리면 바삭한 고구마 뿌링클 맛", "q": "Chuck Chip Nha Trang", "addr": "58 Võ Trứ, Nha Trang", "hours": "", "vn": "Khoai lang lắc Chúc Chíp", "cid": "16156861736828053728"}, {"name": "쩬쯩느엉·반짱느엉 분식집", "tags": ["시내", "간식", "아이OK"], "menu": "반짱느엉(베트남 라이스페이퍼 피자), 쩬쯩느엉(메추리알 그릇구이), 밥싸오(버터 옥수수볶음)", "tip": "학교 앞 분식집 같은 베트남 간식집", "q": "Chén Trứng Nướng Bánh tráng nướng Nha Trang", "addr": "4 Mạc Đĩnh Chi, Nha Trang", "hours": "", "vn": "Chén Trứng Nướng - Bánh tráng nướng", "cid": "11396798284776703964"}, {"name": "바나나튀김 + 코코넛 아이스크림", "tags": ["시내", "간식", "아이OK"], "menu": "바나나튀김, 코코넛 아이스크림", "tip": "바나나튀김만 먹으면 느끼해서 아이스크림과 같이", "q": "Chuối chiên Nha Trang", "addr": "60 Huỳnh Thúc Kháng, Nha Trang", "hours": "", "vn": "Chuối chiên (바나나튀김 노점)", "cid": "16064329971687715527"}, {"name": "반짱쫀 노점", "tags": ["시내", "간식"], "menu": "반짱쫀(라이스페이퍼 샐러드: 망고·육포·메추리알)", "tip": "고수 빼기·맵기 선택 가능 · 아이 것은 안 맵게", "q": "Bánh tráng trộn Nha Trang", "addr": "40 Bạch Đằng, Nha Trang", "hours": "", "vn": "Bánh Tráng Trộn Bảo Ngọc", "cid": "3249945995751293207"}, {"name": "반짱꾸온 1995's", "tags": ["시내", "간식"], "menu": "반짱꾸온(라이스페이퍼 말이), 밀크티", "tip": "호불호 있음 · 고수 빼달라고 하기", "q": "Bánh Tráng Trộn Trà Sữa 1995's Nha Trang", "addr": "284 Nguyễn Thị Minh Khai, Nha Trang", "hours": "", "vn": "Bánh Tráng Trộn - Trà Sữa 1995's", "cid": "13654824109174795688"}], "spa": [{"name": "타이니 스파 (키즈·가족)", "vn": "Tyni Kid & Family Spa", "addr": "53 Lê Thánh Tôn, Nha Trang", "cid": "", "tags": ["시내", "키즈 마사지", "12/1 13:30"], "menu": "가족 패키지(어른2+아이2) 1,490,000동 · 어른 90분 + 아이 60분 · 8명=2세트 2,980,000동", "tip": "아이는 14:00 시작 요청 → 15:00 다 같이 끝 · 전화·잘로 +84 81 235 3715 · 22:00까지", "q": "Tyni Kid & Family Spa Nha Trang", "hours": "~22:00"}, {"name": "참스파 (레스참 호텔 안)", "vn": "Chamspa Nha Trang", "addr": "Le's Cham Hotel, 87 Bạch Đằng, Nha Trang", "cid": "9336603199579881870", "tags": ["숙소 안", "12/3·12/4"], "menu": "전신 마사지", "tip": "우리가 묵는 레스참 호텔 안 스파 · 팔로워 추천 · 카카오톡 ID: Chamspa · 12/4 체크아웃 뒤 쉬어가기 좋음", "q": "Chamspa Nha Trang", "hours": ""}, {"name": "망고스파 앤 네일 (Mango Spa & Nail)", "tags": ["시내", "아이동반"], "menu": "마사지 + 네일", "tip": "아이와 함께 시간 보내며 받을 수 있는 곳 · 가족여행 추천", "q": "Mango Spa & Nail Nha Trang", "addr": "17 Tô Hiến Thành, Nha Trang", "hours": "", "vn": "Mango Spa & Nail", "cid": "304641058001103155"}, {"name": "달스파 (DALL SPA)", "tags": ["시내", "아이동반"], "menu": "마사지", "tip": "아이와 함께 방문하기 좋았다는 팔로워 추천", "q": "DALL SPA Nha Trang", "addr": "172/17 Bạch Đằng, Nha Trang", "hours": "", "vn": "DALL SPA", "cid": "15042928591523982481"}, {"name": "그랜드 스파 (GRAND SPA)", "tags": ["시내", "부모님"], "menu": "마사지", "tip": "시설이 넓고 깔끔해 부모님 만족도가 높은 곳", "q": "GRAND SPA Nha Trang", "addr": "36 Hùng Vương, Nha Trang", "hours": "", "vn": "GRAND SPA", "cid": "14695820897460998070"}, {"name": "원스파 (ONE SPA)", "tags": ["시내", "첫마사지"], "menu": "마사지", "tip": "한국인 이용객이 많고 시스템이 안정적 · 처음 받는 분께", "q": "ONE SPA Nha Trang", "addr": "79 Hồng Bàng, Nha Trang", "hours": "", "vn": "ONE SPA", "cid": "16569867897360987403"}, {"name": "웰스파", "tags": ["시내", "무난"], "menu": "마사지", "tip": "가격과 실력의 균형이 좋은 곳(리뷰 1만 건 이상)", "q": "Well Spa Nha Trang", "addr": "63 Tô Hiến Thành, Nha Trang", "hours": "", "vn": "Well Spa", "cid": "5702343966136087686"}, {"name": "센 스파", "tags": ["시내", "조용"], "menu": "마사지", "tip": "정원 같은 분위기에서 조용히 쉬기", "q": "Sen Spa Nha Trang", "addr": "241 Ngô Đến, Nha Trang", "hours": "", "vn": "Sen Spa Nha Trang", "cid": "11908128842071734977"}, {"name": "온시 스파 (Onsi Spa)", "tags": ["시내", "강한압"], "menu": "지압 마사지", "tip": "혈자리를 눌러주는 압이 있는 마사지", "q": "Onsi Spa Nha Trang", "addr": "08 Nguyễn Thiện Thuật, Nha Trang", "hours": "", "vn": "Onsi Spa", "cid": "13291632806927508714"}, {"name": "투엣 스파 (Tuyết Spa)", "tags": ["시내", "가성비"], "menu": "바디·발 마사지", "tip": "합리적인 가격의 로컬 스파", "q": "Tuyết Spa Nha Trang", "addr": "48b Nguyễn Thị Minh Khai, Nha Trang", "hours": "", "vn": "Tuyết Spa", "cid": "7902159867382925717"}, {"name": "타이미 (TyMy Spa)", "tags": ["시내", "헤드스파"], "menu": "헤드스파", "tip": "헤드스파 만족도가 높은 곳", "q": "TyMy Spa Nha Trang", "addr": "15/12 Nguyễn Thiện Thuật, Nha Trang", "hours": "", "vn": "TyMy Spa and Beauty Salon", "cid": "15618023962971340589"}, {"name": "마울 스파", "vn": "Maul Spa", "addr": "Wyndham Garden Cam Ranh 4층, Nguyễn Tất Thành, Cam Lâm", "cid": "13941305213918188756", "tags": ["깜란·공항", "12/4 출국 전"], "menu": "마사지", "tip": "공항 가는 길 · 시설 깔끔 · 짐 보관·샤워 되는지 미리 확인", "q": "Maul Spa Cam Ranh", "hours": ""}, {"name": "가든 스파", "vn": "GARDEN SPA", "addr": "km11 Nguyễn Tất Thành, Cam Lâm", "cid": "10000849049862596780", "tags": ["깜란·공항", "12/4 출국 전"], "menu": "마사지", "tip": "공항 가는 길 · 시설 깔끔 · 짐 보관·샤워 되는지 미리 확인", "q": "Garden Spa Cam Ranh", "hours": ""}], "lists": [["소라 · 나트랑 맛집 지도", "https://www.google.com/maps/placelists/list/fH0L2SuHNPF04UVCpcGkDNmEsDfBdw"], ["소라 · 길거리 음식 지도", "https://www.google.com/maps/placelists/list/539GLbme2vJgeXWW-W7p21WepHs1ng"], ["소라 · 상황별 스파 지도", "https://www.google.com/maps/placelists/list/ecpEEEftVGIZYmnfqeoRu5NYHDVZwg"], ["소라 · 나트랑 병원 지도", "https://www.google.com/maps/placelists/list/HDwVMHXvLBid04mJFA76nXNkak010Q"], ["소라 · 새벽 영업 식당 지도", "https://www.google.com/maps/placelists/list/OHRYvsBA6pbAQ0f2MriufcRuI7RsQA"]], "checklist2": [{"id": "pre", "title": "출국 전 할 일", "sub": "11/27 ~ 11/30", "from": "2026-11-27", "to": "2026-11-30", "sections": [{"t": "", "items": ["빈펄에 아이 실제 나이 알리기", "PAI 사전입국신고 8명 작성", "PAI QR 캡처 + 출력", "Saily 이심 구매·설치 (데이터는 도착 후 켜기)", "여행자보험 가입 (8명·12/1 새벽부터)", "트래블월렛 동(VND) 충전", "영문 가족관계증명서 출력 (빈펄 아이 나이 확인용)", "타이니 스파 예약 (12/1 13:30 · 아이 14:00)", "베나자 픽업에 '도착지=빈펄 선착장' 메시지", "빈펄에 선착장 짐 먼저 맡기기 문의", "아이패드 미니 영상 다운로드 (넷플릭스키즈·유튜브·쿠팡플레이)", "여권 사본·여권사진 2장 (종이+스캔)"]}]}, {"id": "pack", "title": "짐 싸기", "sub": "가방별", "from": "2026-11-27", "to": "2026-11-30", "sections": [{"t": "🎒 기내 가방", "items": ["여권 8개", "간식, 물 (물은 보안검색 뒤)", "아이패드 미니 + 헤드셋", "스티커놀이·색연필·색칠공부·책·파워레인저 큐브", "체온계 + 해열제 1포", "보조배터리 + 케이블 (위탁 불가)", "아이 여벌옷 1벌씩"]}, {"t": "📄 서류·돈", "items": ["여권 사본·사진 2장", "이티켓 (종이 또는 스캔)", "호텔 예약확인서", "PAI QR 출력본", "영문 가족관계증명서", "현금 (동·달러)", "트래블월렛 카드"]}, {"t": "👕 아이 옷", "items": ["팬티·양말", "얇은 긴팔 상의", "반팔 상하의", "여름내복·긴팔내복", "모자·선글라스", "우비", "운동화 1·크록스"]}, {"t": "🩱 물놀이", "items": ["수영복·래시가드 (8명)", "아쿠아슈즈", "아이 튜브·암튜브", "방수팩 (휴대폰)"]}, {"t": "👔 어른 옷", "items": ["모자", "얇은 가디건", "옷·잠옷", "속옷·양말", "쪼리·슬리퍼", "현지용 가방"]}, {"t": "🍙 먹거리", "items": ["후리가케·김", "휴대용 미소국", "실리콘컵·종이컵", "나무젓가락·일회용 숟가락", "전기포트 (숙소에 있으면 빼기)"]}, {"t": "🧴 아이 위생", "items": ["손소독 물티슈 (식당 테이블용)", "휴대용 물티슈", "피지오겔 로션", "아기 세안제 소분", "타올", "손톱깎이", "칫솔·치약·치실"]}, {"t": "🧼 어른 위생", "items": ["클렌징티슈", "여행용 세안제", "칫솔·치약", "면봉", "샤워타올", "선크림 (도착해서 사기)"]}, {"t": "💊 아이 비상약", "items": ["해열제 (두 가지 성분)", "체온계", "올바스오일", "에스로반·비판텐 (상처)", "리도맥스·챔프 알러논 (알러지)", "안약", "멸균거즈 (코피)", "대일밴드", "마스크", "모기기피 패치·모스커트·모스밤"]}, {"t": "💊 어른 비상약", "items": ["지사제", "소화제", "종합감기약"]}, {"t": "🔌 전기제품", "items": ["아이폰 충전기", "아이패드 충전기", "멀티탭"]}]}, {"id": "d1", "title": "전날", "sub": "11/30(월)", "from": "2026-11-30", "to": "2026-11-30", "sections": [{"t": "", "items": ["인천공항 앱에서 VN441 터미널·카운터 확인", "위탁 가방 무게 재기 (23kg)", "여권 8개·PAI QR 다시 확인", "알람 맞추기 (02:40 출발)", "휴대폰·보조배터리 충전"]}]}, {"id": "dep", "title": "출발 당일", "sub": "12/1(화) 인천공항", "from": "2026-12-01", "to": "2026-12-01", "sections": [{"t": "", "items": ["02:40 차 2대 출발", "유인 카운터 체크인 (온라인 체크인 불가)", "위탁 가방 8개 부치기", "보조배터리 기내 가방 확인", "아이들 화장실"]}]}, {"id": "loc", "title": "현지", "sub": "깜란 도착 · 숙소 이동", "from": "2026-12-01", "to": "2026-12-03", "sections": [{"t": "", "items": ["패스트트랙 VINAVISTA 피켓 찾기", "Saily 켜기 + 모바일 데이터·데이터 로밍", "ATM 동 출금", "출구 오른편 '베나자 트래블 라운지' → KIM GYEONGHUN", "빈펄 선착장 짐 맡기기", "13:30 타이니 스파", "15:00 빈펄 체크인", "12/3 빈펄 체크아웃 12:00 → 레스참 14:00"]}]}, {"id": "ret", "title": "귀국 날", "sub": "12/4(금)", "from": "2026-12-04", "to": "2026-12-04", "sections": [{"t": "", "items": ["레스참 체크아웃 11:59 + 짐 보관", "위탁 가방 4개로 줄이기 (성인 4명 20kg)", "기내 가방 1인 7kg", "남은 동 쓰기", "18:45 호텔 출발", "비엣젯 카운터 체크인 · 22:45 VJ834"]}]}]}</script>
+<script id="enc" type="application/json">{"v": "99630bb2", "iter": 250000, "salt": "c6us2NejKtjrzpNSNyelKQ==", "iv": "bRR6Pmx4vkmRpLbt", "ct": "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"}</script>
+<script>
+const G = JSON.parse(document.getElementById('guide').textContent);
+const ENC = JSON.parse(document.getElementById('enc').textContent);
+let T = null; // private trip data after unlock
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const esc = s => String(s??'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tel = n => `<a class="btn" href="tel:${esc(n)}">📞 ${esc(n)}</a>`;
+const map = q => `<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">🗺 지도</a>`;
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+
+async function decrypt(pass){
+  const key0 = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b64(ENC.salt), iterations:ENC.iter, hash:'SHA-256'}, key0, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({name:'AES-GCM', iv:b64(ENC.iv)}, key, b64(ENC.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function loadCached(){ const c = LS.get('trip_v'+ENC.v, null); if(c) T = c; }
+
+const TABS = [
+  ['home','🏠','홈'],['plan','🗓','일정'],['trip','✈️','항공·숙소'],['go','🍜','맛집·갈곳'],['help','🆘','긴급·팁'],['chk','☑️','체크']
+];
+let tab = LS.get('tab','home'), sub = {};
+function nav(){
+  document.getElementById('nav').innerHTML = TABS.map(([k,i,l]) => `<button class="${k===tab?'on':''}" onclick="go('${k}')"><span class="i">${i}</span>${l}</button>`).join('');
+}
+function go(k){ tab=k; LS.set('tab',k); render(); window.scrollTo(0,0); }
+
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dday(){ const t=new Date(todayStr()+'T00:00:00'), s=new Date('2026-12-01T00:00:00'); return Math.round((s-t)/86400000); }
+
+function lockCard(){
+  return `<div class="card"><h2>🔒 우리 가족 여행 정보</h2>
+  <div class="muted">항공·숙소·예약번호·일정은 암호로 잠겨 있어요. 가족끼리 공유한 암호를 한 번만 넣으면 이 휴대폰에서는 인터넷 없이도 계속 보입니다.</div>
+  <input type="password" id="pw" placeholder="암호 입력" style="margin-top:10px" onkeydown="if(event.key==='Enter')unlock()">
+  <button class="btn fill" onclick="unlock()">열기</button><div class="muted" id="pwmsg"></div></div>`;
+}
+async function unlock(){
+  const p = document.getElementById('pw').value.trim(), m = document.getElementById('pwmsg');
+  try{ T = await decrypt(p); LS.set('trip_v'+ENC.v, T); render(); }
+  catch(e){ m.textContent = '암호가 맞지 않아요.'; }
+}
+
+function home(){
+  const dd = dday(), td = todayStr();
+  let h = `<div class="card"><div class="row"><div><div class="muted">출발까지</div><div class="big">${dd>0?'D-'+dd:dd===0?'오늘 출발! ✈️':'여행 '+(1-dd)+'일차'}</div></div><div class="muted" style="text-align:right">12/1(화) 06:15<br>인천 T1</div></div></div>`;
+  if(!T) return h + lockCard() + quick();
+  const s = T.schedule.find(x=>x.date===td) || T.schedule.find(x=>x.date>td);
+  if(s) h += `<div class="card today"><h2>${s.date===td?'오늘 할 일':'다음 할 일'} · ${esc(s.title)}</h2><ul>${s.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`;
+  return h + quick();
+}
+function quick(){
+  let h = `<div class="card"><h2>🚕 기사님께 보여주기</h2><div class="muted">누르면 베트남어 주소가 크게 나와요</div>`;
+  if(T&&T.pai) h = `<div class="card"><h2>🛂 베트남 입국 QR</h2><div class="muted">입국심사대에서 여권 8개와 함께 보여주세요</div><button class="btn fill" onclick="showQR()">입국 QR 크게 보기 (${esc(T.pai.no)})</button></div>` + h;
+  if(T) T.hotels.forEach((x,i)=>{ h += `<button class="btn fill" onclick="showAddr(${i})">${esc(x.name)}</button>`; });
+  h += `<button class="btn" onclick="showText('Sân bay Quốc tế Cam Ranh','깜란 국제공항')">깜란 공항</button>`;
+  G.hospitals.forEach((x,i)=>{ if(i===0) h += `<button class="btn" onclick="showText(G.hospitals[0].vn,G.hospitals[0].name)">🏥 병원(빈멕)</button>`; });
+  return h + `</div><div class="card"><h2>🆘 긴급</h2>${G.emergency.map(e=>`<div class="ph"><span>${esc(e.name)}</span><a class="v" href="tel:${e.tel}">${esc(e.tel)}</a></div>`).join('')}</div>`;
+}
+function showAddr(i){ const x=T.hotels[i]; showText(x.driver, x.name+' · '+x.en); }
+function showText(vn, ko){ document.getElementById('showVn').textContent=vn; document.getElementById('showKo').textContent=ko; document.getElementById('show').classList.add('on'); }
+function paiCard(){ const p=T.pai; return `<div class="card" style="text-align:center"><h2>베트남 사전입국신고 (PAI)</h2><div class="muted">단체번호 <b>${esc(p.no)}</b> · ${esc(p.arrival)} · 8명</div><img src="${p.qr}" alt="PAI QR" style="width:min(78vw,320px);image-rendering:pixelated;margin:12px auto;display:block;background:#fff;padding:10px;border-radius:8px"><div class="muted">${esc(p.note)}</div><div style="font-size:13.5px;margin-top:8px;line-height:1.7">${p.people.map(esc).join('<br>')}</div></div>`; }
+function showQR(){ let o=document.getElementById('qrv'); if(!o){ o=document.createElement('div'); o.id='qrv'; o.style.cssText='position:fixed;inset:0;background:#fff;z-index:60;overflow:auto;padding:20px 16px'; o.onclick=()=>o.remove(); document.body.appendChild(o);} o.innerHTML=paiCard()+'<div class="muted" style="text-align:center">화면을 누르면 닫혀요 · 화면 밝기를 최대로</div>'; }
+function closeShow(){ document.getElementById('show').classList.remove('on'); }
+
+function plan(){
+  if(!T) return lockCard();
+  const td = todayStr();
+  return `<div class="card"><h2>날짜별 일정</h2><div class="tl">${T.schedule.map(s=>`<div class="${s.date===td?'today':''}"><div class="d">${esc(s.title)}${s.date===td?' · 오늘':''}</div><ul>${s.items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('')}</div></div>`;
+}
+
+function trip(){
+  if(!T) return lockCard();
+  const s = sub.trip || 'f';
+  let h = `<div class="seg">${[['f','항공'],['h','숙소'],['t','패스트트랙'],['q','입국 QR'],['b','예약번호'],['p','탑승객']].map(([k,l])=>`<button class="${s===k?'on':''}" onclick="sub.trip='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(s==='f') T.flights.forEach(f=>{ h += `<div class="card"><div class="row"><h2>${esc(f.label)}</h2><span class="pill">${esc(f.airline)} ${esc(f.no)}</span></div>
+    <div class="row"><div><div class="big">${esc(f.dep)}</div><div class="muted">${esc(f.from)}</div></div><div class="muted">→</div><div style="text-align:right"><div class="big">${esc(f.arr)}</div><div class="muted">${esc(f.to)}</div></div></div>
+    <div class="muted" style="margin-top:6px">${esc(f.note)}</div><div style="margin-top:6px;font-size:14px">🧳 ${esc(f.bags)}</div>
+    <div class="seats">${f.seats.map(([n,p])=>`<div class="seat"><b>${esc(n)}</b>${esc(p.replace('KIM ','').replace('SHIN ',''))}</div>`).join('')}</div></div>`; });
+  if(s==='h') T.hotels.forEach((x,i)=>{ h += `<div class="card"><h2>${esc(x.name)}</h2><div class="muted">${esc(x.en)}</div><div style="margin-top:6px"><b>${esc(x.dates)}</b></div>
+    <div class="ph"><span>체크인</span><span class="v">${esc(x.in)}</span></div><div class="ph"><span>체크아웃</span><span class="v">${esc(x.out)}</span></div>
+    <div style="font-size:14px;margin-top:4px">${esc(x.room)}</div><ul>${x.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <button class="btn fill" onclick="showAddr(${i})">🚕 기사님께 보여주기</button>${tel(x.tel)}<a class="btn" href="mailto:${esc(x.mail)}">✉️ 메일</a>${map(x.map)}</div>`; });
+  if(s==='q') h += T.pai ? paiCard() : '<div class="card muted">아직 등록된 입국 QR이 없어요.</div>';
+  if(s==='t'){ const f=T.fasttrack; h += `<div class="card"><h2>${esc(f.title)}</h2><ol>${f.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`; }
+  if(s==='b') h += `<div class="card"><h2>예약번호</h2>${T.bookings.map(b=>`<div class="ph"><span>${esc(b.what)}<div class="muted">${esc(b.memo)}</div></span><span class="v">${esc(b.no)}</span></div>`).join('')}<div class="muted" style="margin-top:8px">SNS에 화면을 올릴 땐 예약번호를 가려주세요.</div></div>`;
+  if(s==='p') h += `<div class="card"><h2>탑승객 영문 이름</h2><h3 style="margin-top:8px">성인</h3><ul>${T.travelers.adults.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3 style="margin-top:8px">아이</h3><ul>${T.travelers.kids.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  return h;
+}
+
+const q = s => JSON.stringify(s).replace(/"/g,'&quot;');
+const photo = cid => cid?`<a class="btn" href="https://www.google.com/maps?cid=${cid}" target="_blank" rel="noopener">📷 사진 보기</a>`:'';
+function itemCard(f, icon){
+  const loc = [f.addr?`📍 ${esc(f.addr)}`:'', f.hours?`🕐 ${esc(f.hours)}`:''].filter(Boolean).join(' · ');
+  const canShow = f.addr && !/지도|혼째|인터컨티넨탈/.test(f.addr);
+  const sign = f.vn ? `${f.vn}, ${f.addr||''}` : f.addr;
+  return `<div class="card"><h3>${esc(f.name)}</h3>${f.vn?`<div class="sign">간판: <b>${esc(f.vn)}</b></div>`:''}<div>${(f.tags||[]).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
+    ${f.menu?`<div style="margin-top:6px;font-size:14.5px">${icon} ${esc(f.menu)}</div>`:''}${loc?`<div class="muted">${loc}</div>`:''}<div class="muted">💡 ${esc(f.tip)}</div>
+    ${canShow?`<button class="btn" onclick="showText(${q(sign)},${q(f.name)})">🚕 주소 보여주기</button>`:''}${photo(f.cid)}${f.cid?'':map(f.q||f.name)}</div>`;
+}
+function goTab(){
+  const s = sub.go || 'food';
+  let h = `<div class="seg">${[['food','맛집'],['street','길거리 간식'],['spa','스파'],['place','갈 곳']].map(([k,l])=>`<button class="${s===k?'on':''}" onclick="sub.go='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(s==='food') G.food.forEach(f=>{ h += itemCard(f,'🍽'); });
+  if(s==='street') G.street.forEach(f=>{ h += itemCard(f,'🍢'); });
+  if(s==='spa'){ h += `<div class="card warn"><b>스파 팁</b> 인기 스파는 카카오톡·왓츠앱으로 미리 예약 · 팁은 현금으로 따로 주는 곳이 많으니 소액권 준비</div>`; G.spa.forEach(f=>{ h += itemCard(f,'💆'); }); }
+  if(s==='place') G.places.forEach(p=>{ h += `<div class="card"><h3>${esc(p.name)}</h3><div>${p.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join('')}</div>
+    <div class="muted" style="margin-top:4px">📍 ${esc(p.where)} · 🕐 ${esc(p.time)}</div><div style="margin-top:6px;font-size:14.5px">${esc(p.desc)}</div><div class="muted">💡 ${esc(p.tip)}</div>${map(p.name.replace(/.*\(|\).*/g,'')+' Nha Trang')}</div>`; });
+  h += `<div class="card"><h3>🗺 구글 지도 목록 (인터넷 필요)</h3>${G.lists.map(([n,u])=>`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}<div class="muted" style="margin-top:6px">출처: 베트남 거주 크리에이터 '소라'(@sora.vietnam)의 공유 지도</div></div>`;
+  return h + `<div class="muted">영업시간·가격은 바뀔 수 있어요. 지도 버튼은 인터넷이 있을 때만 열립니다.</div>`;
+}
+
+function help(){
+  const s = sub.help || 'hos';
+  let h = `<div class="seg">${[['hos','병원'],['tip','참고사항'],['vn','베트남어'],['fx','환율']].map(([k,l])=>`<button class="${s===k?'on':''}" onclick="sub.help='${k}';render()">${l}</button>`).join('')}</div>`;
+  if(s==='hos'){
+    h += `<div class="card warn"><b>응급하면</b> 구급차보다 그랩·택시로 바로 가는 게 빠를 수 있어요. 출발 전 여행자보험 긴급지원 번호로 먼저 연락하면 병원 연결·지불보증을 도와줍니다.</div>`;
+    G.hospitals.forEach((x,i)=>{ h += `<div class="card"><h3>${esc(x.name)}</h3><div class="muted">${esc(x.note)}</div>${x.vn?`<div style="font-size:14px;margin-top:4px">${esc(x.vn)}</div>`:''}${x.tel?tel(x.tel):''}${x.vn?`<button class="btn fill" onclick="showText(G.hospitals[${i}].vn,G.hospitals[${i}].name)">🚕 주소 보여주기</button>`:''}${x.cid?photo(x.cid):(x.q?map(x.q):'')}</div>`; });
+    h += `<div class="card"><h3>💊 약국</h3><div style="font-size:14.5px">${esc(G.pharmacy)}</div></div>`;
+    h += `<div class="card"><h3>긴급 번호</h3>${G.emergency.map(e=>`<div class="ph"><span>${esc(e.name)}</span><a class="v" href="tel:${e.tel}">${esc(e.tel)}</a></div>`).join('')}</div>`;
+  }
+  if(s==='tip') G.notes.forEach(n=>{ h += `<div class="card"><h3>${esc(n.t)}</h3><div style="font-size:14.5px">${esc(n.d)}</div></div>`; });
+  if(s==='vn') h += `<div class="card"><h2>바로 보여주는 베트남어</h2>${G.phrases.map(([k,v])=>`<div class="ph" onclick="showText(${JSON.stringify(v).replace(/"/g,'&quot;')},${JSON.stringify(k).replace(/"/g,'&quot;')})"><span>${esc(k)}</span><span class="v">${esc(v)}</span></div>`).join('')}<div class="muted" style="margin-top:6px">줄을 누르면 크게 보여요</div></div>`;
+  if(s==='fx'){ const r = LS.get('rate', 18);
+    h += `<div class="card"><h2>환율 계산기</h2><div class="muted">1원 = ? 동 (트래블월렛 앱에서 확인 후 수정)</div><input type="number" id="rate" value="${r}" step="0.1" oninput="LS.set('rate',+this.value);fx()">
+    <div style="margin-top:10px" class="muted">베트남 동(VND)</div><input type="number" id="vnd" placeholder="예: 100000" oninput="fx()"><div class="big" id="krw" style="margin-top:8px">0원</div>
+    <div class="muted" style="margin-top:6px">자주 보는 금액: 10만동 · 50만동 · 100만동</div><div id="fxq"></div></div>`; }
+  return h;
+}
+function fx(){ const r=+document.getElementById('rate').value||18, v=+document.getElementById('vnd').value||0;
+  document.getElementById('krw').textContent = Math.round(v/r).toLocaleString('ko-KR')+'원';
+  document.getElementById('fxq').innerHTML = [100000,500000,1000000].map(x=>`<div class="ph"><span>${x.toLocaleString()}동</span><span class="v">약 ${Math.round(x/r).toLocaleString()}원</span></div>`).join(''); }
+
+let CKO = null;
+function ckState(){ return Object.assign({done:{},added:{},removed:{}}, LS.get('ck2',{})); }
+function ckSave(st){ LS.set('ck2',st); }
+function ckItems(g,si,st){ const sec=g.sections[si]; const base=sec.items.map((t,i)=>({id:g.id+'-'+si+'-'+i,t})); const add=(st.added[g.id+'-'+si]||[]); return base.concat(add).filter(x=>!st.removed[x.id]); }
+function ckToday(){ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function chk(){
+  const st=ckState(), today=ckToday(), L=G.checklist2;
+  let tot=0, dn=0; const info=L.map(g=>{ let a=0,b=0; g.sections.forEach((_,si)=>ckItems(g,si,st).forEach(x=>{a++; if(st.done[x.id]) b++;})); tot+=a; dn+=b; return {a,b}; });
+  if(CKO===null){ CKO={}; const cur=L.find(g=>today>=g.from&&today<=g.to&&info[L.indexOf(g)].b<info[L.indexOf(g)].a) || L.find(g=>today<=g.to&&info[L.indexOf(g)].b<info[L.indexOf(g)].a); if(cur) CKO[cur.id]=true; }
+  let h=`<div class="card ck-sum"><div><div class="muted">전체 준비</div><div class="big">${dn} / ${tot}</div></div><div class="bar"><i style="width:${tot?dn/tot*100:0}%"></i></div></div>`;
+  L.forEach((g,gi)=>{
+    const {a,b}=info[gi], open=!!CKO[g.id], now=today>=g.from&&today<=g.to, done=a>0&&a===b;
+    const nxt=!now && g.from===ckNext(today);
+    h+=`<div class="ckg ${now&&!done?'now':''} ${done?'done':''}"><div class="ckh" onclick="CKO['${g.id}']=!CKO['${g.id}'];render()"><div class="t">${esc(g.title)}${now&&!done?'<span class="badge">오늘</span>':''}${nxt&&!done?'<span class="badge">내일</span>':''}<small>${esc(g.sub)}</small></div><span class="mini"><i style="width:${a?b/a*100:0}%"></i></span><span class="c">${done?'✓ 완료':b+'/'+a}</span><span class="ar">${open?'▴':'▾'}</span></div>`;
+    if(open){
+      h+='<div class="ckb">';
+      g.sections.forEach((sec,si)=>{
+        const its=ckItems(g,si,st), todo=its.filter(x=>!st.done[x.id]), fin=its.filter(x=>st.done[x.id]), key=g.id+'-'+si;
+        if(sec.t) h+=`<div class="cks">${esc(sec.t)} · ${fin.length}/${its.length}${its.length&&!todo.length?' ✓':''}</div>`;
+        todo.forEach(x=>h+=ckRow(x,false));
+        if(fin.length) h+=`<div class="cksep">완료 ${fin.length}</div>`+fin.map(x=>ckRow(x,true)).join('');
+        h+=`<form class="ckadd" onsubmit="ckAdd('${key}',this);return false"><input placeholder="+ 항목 추가" aria-label="항목 추가"><button>추가</button></form>`;
+      });
+      h+=`<div class="ckfoot"><span class="muted">✕를 누르면 삭제돼요</span><button class="lnk" onclick="ckReset('${g.id}')">기본 목록으로 되돌리기</button></div></div>`;
+    }
+    h+='</div>';
+  });
+  return h+`<div class="muted">체크 표시는 이 휴대폰에만 저장돼요. 배우자와 나눠서 체크하세요.</div>`;
+}
+function ckNext(t){ const d=new Date(t+'T00:00:00'); d.setDate(d.getDate()+1); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function ckRow(x,ck){ return `<div class="ckr ${ck?'ck':''}"><button class="bx" aria-label="${ck?'체크 해제':'체크'}" onclick="ckTog('${x.id}')"></button><span class="tx" onclick="ckTog('${x.id}')">${esc(x.t)}</span><button class="del" aria-label="삭제" onclick="ckDel('${x.id}')">✕</button></div>`; }
+function ckTog(id){ const st=ckState(); if(st.done[id]) delete st.done[id]; else st.done[id]=true; ckSave(st); render(); }
+function ckDel(id){ const st=ckState(); st.removed[id]=true; delete st.done[id]; ckSave(st); render(); }
+function ckAdd(key,f){ const v=f.querySelector('input').value.trim(); if(!v) return; const st=ckState(); (st.added[key]=st.added[key]||[]).push({id:'u'+Date.now(),t:v}); ckSave(st); render(); }
+function ckReset(gid){ if(!confirmReset(gid)) return; const st=ckState(); for(const k of Object.keys(st.removed)) if(k.startsWith(gid+'-')) delete st.removed[k]; for(const k of Object.keys(st.added)) if(k.startsWith(gid+'-')) delete st.added[k]; ckSave(st); render(); }
+function confirmReset(gid){ const b=document.querySelector(`[onclick="ckReset('${gid}')"]`); if(b && b.dataset.sure) return true; if(b){ b.dataset.sure=1; b.textContent='한 번 더 누르면 되돌려요'; } return false; }
+
+function render(){
+  nav();
+  const m = document.getElementById('main');
+  m.innerHTML = ({home, plan, trip, go:goTab, help, chk}[tab] || home)() + `<div class="muted off" id="offmsg"></div>`;
+  if(tab==='help' && (sub.help||'hos')==='fx') fx();
+  document.getElementById('offmsg').textContent = navigator.onLine ? '' : '📴 오프라인 모드 — 저장된 정보로 보여주는 중';
+}
+loadCached(); render();
+window.addEventListener('online', render); window.addEventListener('offline', render);
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+</script>
+</body>
+</html>
